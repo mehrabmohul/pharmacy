@@ -20,7 +20,7 @@
         <div class="flex space-x-1">
             {% if users.has_previous %}
                 <a
-                    hx-get="?role={{request.GET.role}}&{% if request.GET.username %}username={{ request.GET.username }}&{% endif %}page={{ users.previous_page_number }}"
+                    hx-get="?type=pagination&role={{request.GET.role}}&{% if request.GET.username %}username={{ request.GET.username }}&{% endif %}page={{ users.previous_page_number }}"
                     hx-target="#userTableParentContainer"
                     class="px-3 py-1 rounded-lg border bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-primary hover:text-white">
                     Previous
@@ -33,7 +33,7 @@
                 {% if users.number == num %}
                     <span class="px-3 py-1 rounded-lg border bg-primary text-white">{{ num }}</span>
                 {% elif num > users.number|add:'-3' and num < users.number|add:'3' %}
-                    <a hx-get="?role={{request.GET.role}}&{% if request.GET.username %}username={{ request.GET.username }}&{% endif %}page={{ num }}"
+                    <a hx-get="?type=pagination&role={{request.GET.role}}&{% if request.GET.username %}username={{ request.GET.username }}&{% endif %}page={{ num }}"
                     hx-target="#userTableParentContainer"
                     class="px-3 py-1 rounded-lg border bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-primary hover:text-white">
                     {{ num }}
@@ -43,7 +43,7 @@
 
             {% if users.has_next %}
                 <a 
-                    hx-get="?role={{request.GET.role}}&{% if request.GET.username %}username={{ request.GET.username }}&{% endif %}page={{ users.next_page_number }}"
+                    hx-get="?type=pagination&role={{request.GET.role}}&{% if request.GET.username %}username={{ request.GET.username }}&{% endif %}page={{ users.next_page_number }}"
                     hx-target="#userTableParentContainer"
                     class="px-3 py-1 rounded-lg border bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-primary hover:text-white">
                     Next

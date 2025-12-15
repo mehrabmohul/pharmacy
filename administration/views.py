@@ -61,7 +61,7 @@ def users(request):
     # HTMX request handling
     if request.headers.get("HX-Request") == 'true' and request.GET.get("type") == "search":
         return render(request, 'administration/htmx/user_search_result.html', context)
-    elif request.headers.get("HX-Request") == 'true':
+    elif request.headers.get("HX-Request") == 'true' and request.GET.get("type") == "pagination":
         return render(request, 'administration/htmx/user_table.html', context)
     else:
         return render(request, 'administration/users.html', context)

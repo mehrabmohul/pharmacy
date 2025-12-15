@@ -15,7 +15,7 @@
     <div id="editUserOffcanvas"
         class="fixed top-0 right-0 h-full w-80 bg-white dark:bg-slate-800 shadow-xl transform translate-x-full transition-all duration-300 z-[9999]">
         <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
-        <h2 class="text-xl font-semibold">Edit {{role}}</h2>
+        <h2 class="text-xl font-semibold">Edit {{role|capfirst}}</h2>
         <button id="closeEditUserOffcanvas" class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-300">✕</button>
         </div>
         <form method="POST" id="editUserForm">
@@ -71,7 +71,7 @@
     <div id="userOffcanvas"
         class="fixed top-0 right-0 h-full w-80 bg-white dark:bg-slate-800 shadow-xl transform translate-x-full transition-all duration-300 z-[9999]">
         <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
-        <h2 class="text-xl font-semibold">New {{role}}</h2>
+        <h2 class="text-xl font-semibold">New {{role|capfirst}}</h2>
         <button id="closeUserOffcanvas" class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-300">✕</button>
         </div>
         <form method="POST" action="{% url 'administration:new_user' %}">
